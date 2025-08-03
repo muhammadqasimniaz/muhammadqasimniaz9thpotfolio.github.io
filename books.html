@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Books | Muhammad Qasim</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <img src="aps.png" class="aps-logo" />
+    <h1>Uploaded Books</h1>
+  </header>
+
+  <section>
+    <ul id="booksList" class="file-list"></ul>
+    <a href="index.html">← Back to Home</a>
+  </section>
+
+  <script>
+    const books = JSON.parse(localStorage.getItem("books")) || [];
+    const list = document.getElementById("booksList");
+
+    function deleteBook(index) {
+      books.splice(index, 1);
+      localStorage.setItem("books", JSON.stringify(books));
+      location.reload();
+    }
+
+    books.forEach((file, idx) => {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <strong>${file.name}</strong><br>
+        <button onclick="window.open('${file.data}', '_blank')" style="color:#fff; background:#22c55e; border:none; border-radius:5px; padding:4px 12px; margin-right:6px; cursor:pointer;">📖 View</button>
+        <a href="${file.data}" download="${file.name}">
+          <button style="color:#fff; background:#3b82f6; border:none; border-radius:5px; padding:4px 12px; margin-right:6px; cursor:pointer;">⬇ Download</button>
+        </a>
+        <button onclick="deleteBook(${idx})" style="color:#fff; background:#a855f7; border:none; border-radius:5px; padding:4px 12px; cursor:pointer;">🗑 Delete</button>
+      `;
+      list.appendChild(li);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Muhammad Qasim | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ...existing code... -->
+  <header>
+    <h1>Muhammad Qasim</h1>
+    <p>Class 9th | APS Student</p>
+    <p>Hi my name is Muhammad Qasim. I am a Student</p>
+    <!-- ...existing code... -->
+    <p>
+      <a href="https://www.instagram.com/qtxyn7/" target="_blank" rel="noopener" style="color:#a855f7; font-weight:bold; text-decoration:none;">
+        
+        Instagram: @qtxyn7
+      </a>
+    </p>
+<!-- ...existing code... --
+  </header>
+<!-- ...existing code... -->
+   
+  <nav class="navbar" aria-label="Main Navigation">
+    <a href="notes.html">📄 View Notes</a>
+    <a href="books.html">📚 View Books</a>
+  </nav>
+
+  <main>
+    <section class="upload-section">
+      <h2>Upload Notes or Books</h2>
+
+      <div class="upload-box">
+        <label for="noteFile">Upload Note</label>
+        <input type="file" id="noteFile" accept=".pdf,.doc,.docx" />
+        <button type="button" onclick="uploadFile('notes')">Upload Note</button>
+      </div>
+
+      <div class="upload-box">
+        <label for="bookFile">Upload Book</label>
+        <input type="file" id="bookFile" accept=".pdf,.doc,.docx" />
+        <button type="button" onclick="uploadFile('books')">Upload Book</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
